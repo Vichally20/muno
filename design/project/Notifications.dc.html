@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07070D}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #07070D; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF">
+  <div aria-hidden="true" style="position: absolute; width: 440px; height: 440px; right: -170px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(124,92,255,0.55) 0%, rgba(124,92,255,0) 65%)"></div>
+  <div style="position: relative; height: 844px; overflow-y: auto; padding: 50px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px; height: 52px">
+      <a href="Home.dc.html" aria-label="Back" style="flex: none; width: 46px; height: 46px; box-sizing: border-box; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <h1 style="flex: 1; margin: 0; text-align: center; font-size: 17px; font-weight: 700">Notifications</h1>
+      <button aria-label="Mark all as read" onClick="{{ readAll }}" style="flex: none; width: 46px; height: 46px; border-radius: 16px; cursor: pointer; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{ readAllColor }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 12 5 5L18 6M12 16l1 1L22 8"></path></svg></button>
+    </div>
+
+    <div role="tablist" style="display: flex; gap: 4px; padding: 4px; border-radius: 17px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1)">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="{{ t.s }}">{{ t.label }}<sc-if value="{{ t.badge }}"><span style="min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: rgba(255,92,138,0.9); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{ t.badge }}</span></sc-if></button>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+      <h2 style="margin: 4px 4px -4px; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; color: rgba(255,255,255,0.62)">{{ g.title }}</h2>
+      <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="2">
+        <a href="{{ n.href }}" onClick="{{ n.read }}" style="{{ n.card }}">
+          <sc-if value="{{ n.unread }}"><span aria-label="Unread" style="position: absolute; top: 14px; left: 10px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 5px; background: #FF5C8A; border: 2px solid #07070D"></span></sc-if>
+          <span style="{{ n.chip }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="display: flex; align-items: center; gap: 8px"><span style="{{ n.titleS }}">{{ n.title }}</span><span style="flex: none; font-size: 12px; color: rgba(255,255,255,0.6)">{{ n.time }}</span></span>
+            <span style="font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.75)">{{ n.body }}</span>
+            <sc-if value="{{ n.action }}"><span style="margin-top: 4px; display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: #C9B8FF">{{ n.action }} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9B8FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+          </span>
+        </a>
+      </sc-for>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tab: 'all', read: { n4: true, n5: true, n6: true, n7: true } }; }
+renderVals() {
+var st = this.state;
+var K = {
+ticket: { icon: 'M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z', g: '#5B3FF6, #9B3BEA' },
+reminder: { icon: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M5 3 2 6M19 3l3 3', g: '#22D3EE, #5B3FF6' },
+offer: { icon: 'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01', g: '#FFB35C, #FF5C8A' },
+social: { icon: 'M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', g: '#C9307A, #FF8A5C' },
+system: { icon: 'M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.5 7.5 20 9 13.6 4 10l6.1-1.2z', g: '#10B981, #0EA5E9' }
+};
+var all = [
+{ id: 'n1', kind: 'reminder', g: 'TODAY', title: 'Midnight Jazz is this Friday', body: 'Doors open at 8:30 PM. Your table is reserved under Ada M.', time: '9:41 AM', action: 'View ticket', href: 'Ticket.dc.html' },
+{ id: 'n2', kind: 'offer', g: 'TODAY', title: '20% off Laugh Riot: Live', body: 'Gold members get early pricing for the next 24 hours.', time: '8:15 AM', action: 'Claim offer', href: 'Details.dc.html' },
+{ id: 'n3', kind: 'ticket', g: 'THIS WEEK', title: 'Tickets confirmed', body: '2 × Dome seat for Aurora Sound Night. Order MU-48877.', time: 'Yesterday', action: '', href: 'MyTickets.dc.html' },
+{ id: 'n4', kind: 'social', g: 'THIS WEEK', title: 'Kemi is going to Neon Tides', body: 'You and 3 friends are going. Meet at Gate B?', time: 'Tue', action: '', href: 'Details.dc.html' },
+{ id: 'n5', kind: 'system', g: 'THIS WEEK', title: 'Price drop on a saved event', body: 'City Derby Finals stand seats are now $60.', time: 'Mon', action: '', href: 'Details.dc.html' },
+{ id: 'n6', kind: 'ticket', g: 'EARLIER', title: 'You earned 180 points', body: 'Points from Neon Tides were added. 550 more to Platinum.', time: 'Nov 28', action: '', href: 'Profile.dc.html' },
+{ id: 'n7', kind: 'system', g: 'EARLIER', title: 'New sign-in on iPhone 17', body: 'If this wasn’t you, change your password in Settings.', time: 'Nov 24', action: '', href: 'Settings.dc.html' }
+];
+var match = (n) => st.tab === 'all' || (st.tab === 'tickets' ? (n.kind === 'ticket' || n.kind === 'reminder') : (n.kind === 'offer' || n.kind === 'system'));
+var unread = all.filter((n) => !st.read[n.id]).length;
+var list = all.filter(match);
+var tab = (id, label, badge) => ({ label: label, badge: badge || '', selected: st.tab === id ? 'true' : 'false', pick: () => this.setState({ tab: id }),
+  s: 'flex: 1; height: 44px; border: 0; border-radius: 13px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: ' + (st.tab === id ? 700 : 600) + '; display: flex; align-items: center; justify-content: center; gap: 6px; color: ' + (st.tab === id ? '#fff' : 'rgba(255,255,255,0.7)') + '; background: ' + (st.tab === id ? 'linear-gradient(140deg, #5B3FF6, #9B3BEA)' : 'transparent') });
+var item = (n) => {
+  var u = !st.read[n.id];
+  return { title: n.title, body: n.body, time: n.time, action: n.action, href: n.href, unread: u, icon: K[n.kind].icon,
+    read: () => { var r = Object.assign({}, st.read); r[n.id] = true; this.setState({ read: r }); },
+    chip: 'flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(140deg, ' + K[n.kind].g + ')',
+    titleS: 'flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: ' + (u ? 700 : 600),
+    card: 'position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 14px; border-radius: 22px; ' + (u ? 'background: rgba(139,108,255,0.1); border: 1px solid rgba(139,108,255,0.28)' : 'background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07)') };
+};
+return {
+readAll: () => { var r = {}; all.forEach((n) => { r[n.id] = true; }); this.setState({ read: r }); },
+readAllColor: unread ? '#C9B8FF' : 'rgba(255,255,255,0.5)',
+tabs: [tab('all', 'All', unread), tab('tickets', 'Tickets'), tab('offers', 'Offers')],
+groups: ['TODAY', 'THIS WEEK', 'EARLIER'].map((g) => ({ title: g, items: list.filter((n) => n.g === g).map(item) })).filter((g) => g.items.length)
+};
+}
+}
+</script>
+</body>
+</html>

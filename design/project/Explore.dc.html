@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explore</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07070D}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+input::placeholder{color:rgba(255,255,255,0.55)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #07070D; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF">
+  <div aria-hidden="true" style="position: absolute; width: 420px; height: 420px; left: -180px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(201,48,122,0.5) 0%, rgba(201,48,122,0) 65%)"></div>
+
+  <div style="position: relative; height: 844px; overflow-y: auto; padding: 60px 0 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.65)">San Francisco · 42 events this month</p>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.7px">Explore</h1>
+    </div>
+
+    <div style="padding: 0 20px">
+      <label style="height: 52px; border-radius: 18px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; padding: 0 16px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input aria-label="Search events" placeholder="Artists, venues, genres" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #fff; font-family: inherit; font-size: 15px; font-weight: 500">
+      </label>
+    </div>
+
+    <div style="display: flex; gap: 8px; padding: 0 20px; overflow-x: auto">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+        <button aria-pressed="{{ c.pressed }}" onClick="{{ c.toggle }}" style="{{ c.s }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg>{{ c.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 19px; font-weight: 700">Browse by category</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ cats }}" as="t" hint-placeholder-count="4">
+          <a href="#" style="{{ t.s }}">
+            <span aria-hidden="true" style="position: absolute; width: 140px; height: 140px; right: -50px; top: -50px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 65%)"></span>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg>
+            <span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 800">{{ t.name }}</span><span style="font-size: 12px; color: rgba(255,255,255,0.85)">{{ t.count }}</span></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="padding: 0 20px; display: flex; align-items: center; justify-content: space-between">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 700">Coming up soon</h2>
+        <span style="font-size: 13px; color: rgba(255,255,255,0.62)">Next 2 weeks</span>
+      </div>
+      <div style="display: flex; gap: 14px; padding: 0 20px; overflow-x: auto">
+        <sc-for list="{{ soon }}" as="e" hint-placeholder-count="3">
+          <a href="Details.dc.html" style="{{ e.s }}">
+            <span style="position: absolute; top: 12px; right: 12px; padding: 6px 10px; border-radius: 10px; background: rgba(0,0,0,0.35); backdrop-filter: blur(12px); font-size: 12px; font-weight: 700">{{ e.price }}</span>
+            <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; display: flex; flex-direction: column; gap: 3px; background: linear-gradient(180deg, rgba(7,7,13,0), rgba(7,7,13,0.85))">
+              <span style="font-size: 11px; font-weight: 700; color: #FFB38A">{{ e.date }}</span>
+              <span style="font-size: 16px; font-weight: 800">{{ e.title }}</span>
+              <span style="font-size: 12px; color: rgba(255,255,255,0.75)">{{ e.venue }}</span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 700">Trending now</h2>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB38A" aria-hidden="true"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 11 11c0-4 1-9 1-9z"></path></svg>
+      </div>
+      <sc-for list="{{ trending }}" as="r" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08)">
+          <a href="Details.dc.html" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px">
+            <span style="width: 26px; text-align: center; font-size: 26px; font-weight: 800; color: #C9B8FF">{{ r.rank }}</span>
+            <span style="{{ r.thumb }}"></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 700; color: #FFB38A">{{ r.date }}</span>
+              <span style="font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.title }}</span>
+              <span style="font-size: 13px; color: rgba(255,255,255,0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.venue }}</span>
+            </span>
+          </a>
+          <button aria-label="{{ r.saveLabel }}" onClick="{{ r.toggle }}" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: rgba(255,255,255,0.06); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ r.fill }}" stroke="{{ r.stroke }}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"></path></svg></button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 20px; right: 20px; bottom: 28px; height: 68px; border-radius: 26px; background: rgba(28,26,40,0.8); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.12); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; box-shadow: 0 20px 40px rgba(0,0,0,0.45)">
+    <a href="Home.dc.html" aria-label="Home" style="display: flex; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+    <a href="Explore.dc.html" aria-label="Explore" aria-current="page" style="display: flex; justify-content: center"><span style="width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(140deg, #5B3FF6, #C9307A); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg></span></a>
+    <a href="Cart.dc.html" aria-label="Cart" style="display: flex; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="Profile" style="display: flex; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { f: { u50: false, late: false, saved: false }, saved: { aurora: true, derby: true } }; }
+renderVals() {
+var st = this.state;
+var poster = (c, g) => 'radial-gradient(circle at 78% 18%, ' + g + ' 0%, rgba(255,255,255,0) 45%), linear-gradient(160deg, ' + c + ')';
+var P = {
+neon: poster('#2A1B6E, #6B2A9C 40%, #D9367E 75%, #FFB35C', 'rgba(255,226,190,0.85)'),
+jazz: poster('#2A1B6E, #E0407A 60%, #FFD38A', 'rgba(255,211,138,0.85)'),
+laugh: poster('#1E1B4B, #5B3FF6 60%, #22D3EE', 'rgba(165,243,252,0.85)'),
+derby: poster('#312E81, #0EA5E9 60%, #34D399', 'rgba(187,247,208,0.85)'),
+aurora: poster('#0F172A, #7C3AED 60%, #F472B6', 'rgba(245,208,254,0.85)')
+};
+var chipStyle = (on) => 'flex: none; height: 44px; padding: 0 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #fff; font-size: 14px; font-weight: ' + (on ? 700 : 600) + '; display: flex; align-items: center; gap: 6px; ' + (on ? 'border: 0; background: linear-gradient(140deg, #5B3FF6, #9B3BEA 50%, #C9307A)' : 'border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06)');
+var chip = (k, label, icon) => ({ label: label, icon: icon, pressed: st.f[k] ? 'true' : 'false', s: chipStyle(st.f[k]), toggle: () => { var f = Object.assign({}, st.f); f[k] = !f[k]; this.setState({ f: f }); } });
+var tile = (g) => 'position: relative; overflow: hidden; height: 112px; box-sizing: border-box; padding: 16px; border-radius: 24px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(140deg, ' + g + ')';
+var row = (rank, key, date, title, venue) => ({
+rank: rank, date: date, title: title, venue: venue,
+thumb: 'flex: none; width: 72px; height: 72px; border-radius: 16px; background: ' + P[key],
+saveLabel: (st.saved[key] ? 'Remove ' : 'Save ') + title,
+fill: st.saved[key] ? '#FF5C8A' : 'none', stroke: st.saved[key] ? '#FF5C8A' : 'rgba(255,255,255,0.7)',
+toggle: () => { var s = Object.assign({}, st.saved); s[key] = !s[key]; this.setState({ saved: s }); }
+});
+var card = (key, date, title, venue, price) => ({ date: date, title: title, venue: venue, price: price, s: 'position: relative; flex: none; width: 168px; height: 230px; border-radius: 24px; overflow: hidden; box-shadow: 0 14px 30px rgba(59,31,110,0.45); background: ' + P[key] });
+return {
+chips: [
+chip('u50', 'Under $50', 'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01'),
+chip('late', 'Late night', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'),
+chip('saved', 'Saved', 'M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z')
+],
+cats: [
+{ name: 'Concerts', count: '2 events', icon: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z', s: tile('#5B3FF6, #9B3BEA') },
+{ name: 'Festivals', count: '1 event', icon: 'M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.5 7.5 20 9 13.6 4 10l6.1-1.2z', s: tile('#C9307A, #FF8A5C') },
+{ name: 'Comedy', count: '1 event', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01', s: tile('#0E7490, #5B3FF6') },
+{ name: 'Sports', count: '1 event', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7l4 3-1.5 4.5h-5L8 10z', s: tile('#047857, #0EA5E9') }
+],
+soon: [
+card('jazz', 'DEC 12 · 9:00 PM', 'Midnight Jazz Sessions', 'The Velvet Room', '$45+'),
+card('laugh', 'DEC 14 · 8:00 PM', 'Laugh Riot: Live', 'Comedy Cellar Hall', '$30+'),
+card('neon', 'DEC 20 · SAT', 'Neon Tides Festival', 'Harbor Arena', '$85+')
+],
+trending: [
+row(1, 'neon', 'DEC 20 · SAT', 'Neon Tides Festival', 'Harbor Arena · from $85'),
+row(2, 'aurora', 'JAN 10 · 7:30 PM', 'Aurora Sound Night', 'Skyline Rooftop · from $55'),
+row(3, 'derby', 'DEC 28 · 4:00 PM', 'City Derby Finals', 'Northgate Stadium · from $60'),
+row(4, 'laugh', 'DEC 14 · 8:00 PM', 'Laugh Riot: Live', 'Comedy Cellar Hall · from $30')
+]
+};
+}
+}
+</script>
+</body>
+</html>

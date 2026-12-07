@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07070D}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #07070D; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF">
+  <div style="height: 844px; overflow-y: auto; padding-bottom: 120px; box-sizing: border-box">
+    <div style="position: relative; height: 340px; overflow: hidden; background: linear-gradient(160deg, #2A1B6E 0%, #6B2A9C 40%, #D9367E 75%, #FFB35C 100%)">
+      <div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; right: -70px; top: -40px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,190,0.85) 0%, rgba(255,226,190,0) 62%)"></div>
+      <div aria-hidden="true" style="position: absolute; left: -40px; right: -40px; bottom: 90px; height: 120px; border-radius: 50%; border-top: 2px solid rgba(255,255,255,0.35)"></div>
+      <div aria-hidden="true" style="position: absolute; left: -40px; right: -40px; bottom: 60px; height: 120px; border-radius: 50%; border-top: 2px solid rgba(255,255,255,0.22)"></div>
+      <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(180deg, rgba(7,7,13,0) 0%, #07070D 100%)"></div>
+      <div style="position: absolute; top: 56px; left: 20px; right: 20px; display: flex; justify-content: space-between">
+        <a href="Home.dc.html" aria-label="Back" style="width: 46px; height: 46px; border-radius: 16px; background: rgba(0,0,0,0.28); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+        <div style="display: flex; gap: 10px">
+          <button aria-label="Share" style="width: 46px; height: 46px; border-radius: 16px; background: rgba(0,0,0,0.28); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></button>
+          <button aria-label="Save" onClick="{{ toggleSave }}" style="width: 46px; height: 46px; border-radius: 16px; background: rgba(0,0,0,0.28); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ heartFill }}" stroke="{{ heartStroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"></path></svg></button>
+        </div>
+      </div>
+      <span style="position: absolute; left: 20px; bottom: 28px; padding: 7px 12px; border-radius: 12px; background: rgba(255,255,255,0.16); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); font-size: 12px; font-weight: 700; letter-spacing: 0.4px">FESTIVAL · 18+</span>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.1">Neon Tides Festival</h1>
+        <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.66)">Presented by Wavelength Live</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="padding: 14px; border-radius: 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; gap: 10px; align-items: center">
+          <span style="flex: none; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(140deg, #5B3FF6, #9B3BEA); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>
+          <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Sat, Dec 20</span><span style="font-size: 12px; color: rgba(255,255,255,0.62)">6:00 PM – 2 AM</span></span>
+        </div>
+        <div style="padding: 14px; border-radius: 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; gap: 10px; align-items: center">
+          <span style="flex: none; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(140deg, #C9307A, #FF8A5C); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
+          <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Harbor Arena</span><span style="font-size: 12px; color: rgba(255,255,255,0.62)">Waterfront, Gate B</span></span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">About</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.72)">Eight hours of electronic, afrobeats and alt-pop across two waterfront stages, with a light show that runs until sunrise.</p>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex">
+          <span style="width: 36px; height: 36px; border-radius: 18px; border: 2px solid #07070D; background: linear-gradient(140deg, #8B6CFF, #E0407A); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">KA</span>
+          <span style="width: 36px; height: 36px; border-radius: 18px; border: 2px solid #07070D; margin-left: -10px; background: linear-gradient(140deg, #22D3EE, #5B3FF6); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">LM</span>
+          <span style="width: 36px; height: 36px; border-radius: 18px; border: 2px solid #07070D; margin-left: -10px; background: linear-gradient(140deg, #FFB35C, #E0407A); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">SO</span>
+          <span style="width: 36px; height: 36px; border-radius: 18px; border: 2px solid #07070D; margin-left: -10px; background: #23212F; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">+9</span>
+        </div>
+        <span style="font-size: 13px; color: rgba(255,255,255,0.66)">12 artists on the lineup</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">Choose tickets</h2>
+        <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+          <button onClick="{{ t.pick }}" style="{{ t.style }}">
+            <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{ t.name }}</span><span style="font-size: 12px; color: rgba(255,255,255,0.65)">{{ t.note }}</span></span>
+            <span style="font-size: 17px; font-weight: 800">{{ t.price }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 32px; background: rgba(12,11,20,0.85); backdrop-filter: blur(24px); border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 16px">
+    <div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: rgba(255,255,255,0.62)">Total</span><span style="font-size: 22px; font-weight: 800">{{ total }}</span></div>
+    <a href="Cart.dc.html" style="flex: 1; height: 56px; border-radius: 20px; background: linear-gradient(110deg, #5B3FF6 0%, #9B3BEA 50%, #C9307A 100%); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; box-shadow: 0 14px 30px rgba(155,59,234,0.4)">Add to cart<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tier: 'vip', saved: false }; }
+renderVals() {
+var base = "width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; text-align: left; ";
+var on = base + "border: 1.5px solid #9B7BFF; background: linear-gradient(110deg, rgba(91,63,246,0.28), rgba(201,48,122,0.22)); box-shadow: 0 10px 24px rgba(91,63,246,0.25)";
+var off = base + "border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05)";
+var list = [
+{ id: 'ga', name: 'General admission', note: 'Standing, both stages', price: '$85' },
+{ id: 'vip', name: 'VIP', note: 'Fast lane, lounge, 2 drinks', price: '$180' },
+{ id: 'bs', name: 'Backstage pass', note: 'Artist area, meet & greet', price: '$320' }
+];
+var sel = list.find((x) => x.id === this.state.tier);
+return {
+tiers: list.map((x) => ({ ...x, style: x.id === this.state.tier ? on : off, pick: () => this.setState({ tier: x.id }) })),
+total: sel.price,
+heartFill: this.state.saved ? '#FF5C8A' : 'none',
+heartStroke: this.state.saved ? '#FF5C8A' : '#FFFFFF',
+toggleSave: () => this.setState({ saved: !this.state.saved })
+};
+}
+}
+</script>
+</body>
+</html>

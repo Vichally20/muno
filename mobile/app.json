@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "Muno",
+    "slug": "muno",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.muno.tickets"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#07070D",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.muno.tickets"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-image",
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#9B3BEA"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Muno uses your location to show events near you."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Muno needs your photos to set a profile picture.",
+          "cameraPermission": "Muno needs the camera to take a profile picture.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Muno uses Face ID to sign you in."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Muno adds events you book to your calendar."
+        }
+      ]
+    ],
+    "backgroundColor": "#07070D"
+  }
+}
